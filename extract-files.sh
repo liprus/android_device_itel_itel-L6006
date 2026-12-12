@@ -8,7 +8,7 @@
 
 set -e
 
-DEVICE=itel-L6006
+DEVICE=itel_L6006
 VENDOR=itel
 
 # Load extract_utils and do some sanity checks
