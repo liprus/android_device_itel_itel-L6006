@@ -1,8 +1,8 @@
-name: Build TWRP 10
+name: Build TWRP 9/10
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-20.04
     steps:
       - uses: actions/checkout@v4
       - name: Free space
@@ -14,7 +14,8 @@ jobs:
           imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev \
           liblz4-tool libncurses5-dev libsdl1.2-dev libssl-dev libxml2 \
           libxml2-utils lzop pngcrush rsync schedtool squashfs-tools \
-          xsltproc zip zlib1g-dev python3 repo
+          xsltproc zip zlib1g-dev python2 python3 repo
+          sudo ln -sf /usr/bin/python2 /usr/bin/python
       - name: Sync
         run: |
           mkdir -p ~/twrp && cd ~/twrp
@@ -22,17 +23,17 @@ jobs:
           P="https"
           S="://"
           G="github.com"
-          U="${P}${S}${G}/minimal-manifest-twrp/platform_manifest_twrp_aosp"
-          repo init --depth=1 -u "$U" -b twrp-10.0
+          U="${P}${S}${G}/minimal-manifest-twrp/platform_manifest_twrp_omni"
+          repo init --depth=1 -u "$U" -b twrp-9.0
           repo sync -j$(nproc) --force-sync --no-clone-bundle --no-tags
       - name: Build
         run: |
           mkdir -p ~/twrp/device/itel/itel_L6006
           cp -r $GITHUB_WORKSPACE/* ~/twrp/device/itel/itel_L6006/
           cd ~/twrp && export ALLOW_MISSING_DEPENDENCIES=true
-          source build/envsetup.sh && lunch twrp_itel_L6006-eng
+          source build/envsetup.sh && lunch omni_itel_L6006-eng
           mka recoveryimage -j$(nproc)
       - uses: actions/upload-artifact@v4
         with:
-          name: TWRP10-itel_L6006
+          name: TWRP-omni-itel_L6006
           path: ~/twrp/out/target/product/itel_L6006/recovery.img
