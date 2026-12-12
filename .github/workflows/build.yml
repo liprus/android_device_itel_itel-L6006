@@ -20,7 +20,7 @@ jobs:
           mkdir -p ~/twrp && cd ~/twrp
           git config --global user.name "b" && git config --global user.email "b@b.com/minimal-manifest-twrp/platform_manifest_twrp_aosp"
           U="https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp"
-          repo init --depth=1 -u "$U" -b twrp-10.0
+          repo init --depth=1 -u "$U" -b twrp-11
           repo sync -j$(nproc) --force-sync --no-clone-bundle --no-tags
       - name: Build
         run: |
