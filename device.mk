@@ -6,3 +6,6 @@
 #
 
 LOCAL_PATH := device/itel/itel_L6006
+
+# Dynamic partitions
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
