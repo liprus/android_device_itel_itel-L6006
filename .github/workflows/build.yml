@@ -22,17 +22,17 @@ jobs:
           P="https"
           S="://"
           G="github.com"
-          U="${P}${S}${G}/minimal-manifest-twrp/platform_manifest_twrp_omni"
-          repo init --depth=1 -u "$U" -b twrp-10.0
+          U="${P}${S}${G}/minimal-manifest-twrp/platform_manifest_twrp_aosp"
+          repo init --depth=1 -u "$U" -b twrp-11
           repo sync -j$(nproc) --force-sync --no-clone-bundle --no-tags
       - name: Build
         run: |
           mkdir -p ~/twrp/device/itel/itel_L6006
           cp -r $GITHUB_WORKSPACE/* ~/twrp/device/itel/itel_L6006/
           cd ~/twrp && export ALLOW_MISSING_DEPENDENCIES=true
-          source build/envsetup.sh && lunch omni_itel_L6006-eng
+          source build/envsetup.sh && lunch twrp_itel_L6006-eng
           mka recoveryimage -j$(nproc)
       - uses: actions/upload-artifact@v4
         with:
-          name: TWRP10-itel_L6006
+          name: TWRP-itel_L6006-compact
           path: ~/twrp/out/target/product/itel_L6006/recovery.img
