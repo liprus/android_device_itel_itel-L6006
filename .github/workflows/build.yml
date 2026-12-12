@@ -1,4 +1,4 @@
-name: Build TWRP
+name: Build TWRP 10
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -23,7 +23,7 @@ jobs:
           S="://"
           G="github.com"
           U="${P}${S}${G}/minimal-manifest-twrp/platform_manifest_twrp_aosp"
-          repo init --depth=1 -u "$U" -b twrp-11
+          repo init --depth=1 -u "$U" -b twrp-10.0
           repo sync -j$(nproc) --force-sync --no-clone-bundle --no-tags
       - name: Build
         run: |
@@ -34,5 +34,5 @@ jobs:
           mka recoveryimage -j$(nproc)
       - uses: actions/upload-artifact@v4
         with:
-          name: TWRP-itel_L6006-compact
+          name: TWRP10-itel_L6006
           path: ~/twrp/out/target/product/itel_L6006/recovery.img
